@@ -1,0 +1,23 @@
+RefDes,Qty,Component,Value_or_PartNumber,Package_or_Form,Subsystem,CAD_Station_mm
+BT1,1,3S LiPo Battery Pack,11.1V 1500mAh 35C XT60,Softpack,Power,X=65 Y=12 Z=0
+F1,1,Primary Inline Fuse,30A Mini Blade Fuse,Inline,Power,X=75
+SW1,1,Master Arming Safety Switch,40A Anti-Spark SPST,Panel Mount,Power,X=110 (Hatch)
+U2_ESC,1,Brushless ESC with BEC,BLHeli-S 30A (5.0V / 3A BEC),Module,Propulsion,X=65 Y=38 Z=0
+M1,1,Brushless Outrunner Motor,A2212 1000KV (28mm),Outrunner,Propulsion,X=145 Y=35 Z=0
+U1,1,Flight Controller MCU,ESP32-WROOM-32 (Dual-Core 240MHz),SMD / DevKit,Avionics,X=175 Y=56 Z=0
+SRV1,1,Elevator Pitch Micro Servo,TowerPro MG90S Metal Gear,9g Micro Servo,Empennage,X=195 Z=+8
+SRV2,1,Rudder Yaw Micro Servo,TowerPro MG90S Metal Gear,9g Micro Servo,Empennage,X=195 Z=-8
+U3,1,6-DOF Inertial Measurement Unit,InvenSense MPU-6050 (I2C 0x68),QFN-24 / Breakout,Sensors,X=110 Y=20 Z=0
+U4,1,Crankshaft TDC Hall Sensor,Allegro A3144 Hall Switch,TO-92,Sensors,X=145 Z=-12
+MAG1,1,Crank Timing Magnet,N52 Neodymium Disc 3x1.5mm,Disc,Sensors,P04 Crank Web
+U5,1,Telemetry Radio Receiver,ExpressLRS 2.4GHz CRSF Nano RX,Nano SMD,Telemetry,X=210 Y=40
+R1,1,Battery Sense Upper Resistor,30.0 kOhm 1% 0.25W,0805,Battery Monitor,Avionics PCB
+R2,1,Battery Sense Lower Resistor,10.0 kOhm 1% 0.25W,0805,Battery Monitor,Avionics PCB
+R3-R5,3,Status LED Current Resistors,330 Ohm 5% 0.125W,0805,Indicators,Avionics PCB
+R6-R7;R10,3,Logic & Hall Pull-Up Resistors,10.0 kOhm 5% 0.125W,0805,Logic / Sync,Avionics PCB
+R8-R9,2,I2C Bus Pull-Up Resistors,4.7 kOhm 1% 0.125W,0805,Sensors,Avionics PCB
+C1,1,ADC Anti-Aliasing Filter Cap,100 nF 50V X7R,0805,Battery Monitor,Avionics PCB
+C2-C3,2,3.3V Rail Bulk Decoupling Caps,10 uF 16V X5R,1206,Avionics,Avionics PCB
+C4,1,ESC DC Bus Low-ESR Bulk Cap,1000 uF 25V Electrolytic,Radial,Propulsion,ESC Input
+C5,1,ESP32 Reset RC Delay Cap,1.0 uF 16V X7R,0805,Avionics,Avionics PCB
+D1-D3,3,Status LEDs (Arm/Flap/Warn),Blue / Green / Red + Active Buzzer,3mm T-1,Indicators,Dorsal Hatch

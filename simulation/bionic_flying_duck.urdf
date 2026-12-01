@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bionic Flying Duck Robot — Authoritative Multi-Body URDF (Z-Up World Frame)
+  Authors: Mouhamed Boughrara & Adem Armani
+  Nominal Dimensions: 900 mm Wingspan | 300 mm Fuselage | 0.820 kg Ready-to-Fly Mass
+-->
+<robot name="bionic_flying_duck">
+
+  <material name="pearl_white">
+    <color rgba="0.88 0.90 0.93 1.0"/>
+  </material>
+  <material name="aero_cobalt">
+    <color rgba="0.20 0.50 0.86 0.96"/>
+  </material>
+  <material name="mallard_emerald">
+    <color rgba="0.10 0.46 0.26 1.0"/>
+  </material>
+  <material name="empennage_slate">
+    <color rgba="0.34 0.38 0.43 1.0"/>
+  </material>
+  <material name="graphite_hatch">
+    <color rgba="0.20 0.23 0.28 1.0"/>
+  </material>
+
+  <!-- Base Fuselage Shell (rotated +90 deg about X so SolidWorks Y-up maps to Z-up, Z-lateral maps to -Y) -->
+  <link name="fuselage_base_link">
+    <inertial>
+      <origin xyz="0.115 0.0 0.032" rpy="0 0 0"/>
+      <mass value="0.525"/>
+      <inertia ixx="0.00042" ixy="0.0" ixz="0.0" iyy="0.00395" iyz="0.0" izz="0.00405"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <mesh filename="sim_meshes/P01_fuselage_shell.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="pearl_white"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <mesh filename="sim_meshes/P01_fuselage_shell.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Mallard Head & Beak Fairing (Fixed at Nose X=0.000 m, Z=+0.012 m) -->
+  <link name="head_and_beak_link">
+    <inertial>
+      <origin xyz="-0.025 0.0 0.025" rpy="0 0 0"/>
+      <mass value="0.080"/>
+      <inertia ixx="0.00003" ixy="0.0" ixz="0.0" iyy="0.00005" iyz="0.0" izz="0.00004"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <mesh filename="sim_meshes/P09_head_and_neck.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="mallard_emerald"/>
+    </visual>
+  </link>
+  <joint name="head_mount_joint" type="fixed">
+    <parent link="fuselage_base_link"/>
+    <child link="head_and_beak_link"/>
+    <origin xyz="0.000 0.000 0.012" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Dorsal Electronics Bay Cover (Fixed at X=0.175 m, Z=+0.062 m) -->
+  <link name="electronics_hatch_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.020"/>
+      <inertia ixx="0.000005" ixy="0.0" ixz="0.0" iyy="0.000024" iyz="0.0" izz="0.000028"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <mesh filename="sim_meshes/P11_electronics_bay_cover.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="graphite_hatch"/>
+    </visual>
+  </link>
+  <joint name="hatch_mount_joint" type="fixed">
+    <parent link="fuselage_base_link"/>
+    <child link="electronics_hatch_link"/>
+    <origin xyz="0.175 0.000 0.062" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Left Articulated Wing (420 mm half-span, longitudinal hinge at X=0.105 m, Z=+0.040 m) -->
+  <link name="left_wing_link">
+    <inertial>
+      <origin xyz="0.045 0.180 0.0" rpy="0 0 0"/>
+      <mass value="0.080"/>
+      <inertia ixx="0.00118" ixy="0.0" ixz="0.0" iyy="0.00014" iyz="0.0" izz="0.00130"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <mesh filename="sim_meshes/P02_left_wing.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="aero_cobalt"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <mesh filename="sim_meshes/P02_left_wing.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_wing_flap_joint" type="revolute">
+    <parent link="fuselage_base_link"/>
+    <child link="left_wing_link"/>
+    <origin xyz="0.105 0.000 0.040" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.610865" upper="0.610865" effort="35.0" velocity="25.0"/>
+  </joint>
+
+  <!-- Right Articulated Wing (420 mm half-span, longitudinal hinge at X=0.105 m, Z=+0.040 m) -->
+  <link name="right_wing_link">
+    <inertial>
+      <origin xyz="0.045 -0.180 0.0" rpy="0 0 0"/>
+      <mass value="0.080"/>
+      <inertia ixx="0.00118" ixy="0.0" ixz="0.0" iyy="0.00014" iyz="0.0" izz="0.00130"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <mesh filename="sim_meshes/P02_right_wing.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="aero_cobalt"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <mesh filename="sim_meshes/P02_right_wing.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_wing_flap_joint" type="revolute">
+    <parent link="fuselage_base_link"/>
+    <child link="right_wing_link"/>
+    <origin xyz="0.105 0.000 0.040" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.610865" upper="0.610865" effort="35.0" velocity="25.0"/>
+  </joint>
+
+  <!-- Horizontal Tail Elevator (Span 100 mm, Pitch Axis along Y at X=0.260 m, Z=+0.021 m) -->
+  <link name="tail_elevator_link">
+    <inertial>
+      <origin xyz="0.025 0.0 0.0" rpy="0 0 0"/>
+      <mass value="0.020"/>
+      <inertia ixx="0.000018" ixy="0.0" ixz="0.0" iyy="0.000008" iyz="0.0" izz="0.000025"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <mesh filename="sim_meshes/P08_tail_horizontal.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="empennage_slate"/>
+    </visual>
+  </link>
+  <joint name="tail_elevator_pitch_joint" type="revolute">
+    <parent link="fuselage_base_link"/>
+    <child link="tail_elevator_link"/>
+    <origin xyz="0.260 0.000 0.021" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.436332" upper="0.436332" effort="5.0" velocity="12.0"/>
+  </joint>
+
+  <!-- Vertical Fin Rudder (Height 55 mm, Yaw Axis along Z at X=0.265 m, Z=+0.022 m) -->
+  <link name="tail_rudder_link">
+    <inertial>
+      <origin xyz="0.018 0.0 0.025" rpy="0 0 0"/>
+      <mass value="0.015"/>
+      <inertia ixx="0.000006" ixy="0.0" ixz="0.0" iyy="0.000008" iyz="0.0" izz="0.000003"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <mesh filename="sim_meshes/P08_tail_vertical.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="empennage_slate"/>
+    </visual>
+  </link>
+  <joint name="tail_rudder_yaw_joint" type="revolute">
+    <parent link="fuselage_base_link"/>
+    <child link="tail_rudder_link"/>
+    <origin xyz="0.265 0.000 0.022" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.349066" upper="0.349066" effort="5.0" velocity="12.0"/>
+  </joint>
+
+</robot>

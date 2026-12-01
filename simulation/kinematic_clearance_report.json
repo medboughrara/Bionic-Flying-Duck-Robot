@@ -1,0 +1,354 @@
+{
+  "authors": [
+    "Mouhamed Boughrara",
+    "Adem Armani"
+  ],
+  "mechanism": "Dual Planar 4-Bar Crank-Rocker Linkage (Symmetric In-Phase)",
+  "crank_radius_mm": 6.0,
+  "connecting_rod_mm": 30.0,
+  "rocker_arm_mm": 20.0,
+  "wingspan_mm": 900.0,
+  "analytical_stroke_deg": 34.92,
+  "solidworks_mate_solver_stroke_deg": 36.72,
+  "wingtip_vertical_stroke_mm": 252.0,
+  "min_flank_clearance_mm": 1.61,
+  "min_transmission_angle_deg": 54.08,
+  "dynamic_collisions": 0,
+  "solidworks_assembly_interferences": 0,
+  "solidworks_interference_volume_mm3": 0.0,
+  "sweep_steps": [
+    {
+      "step": 0,
+      "crank_deg": 0.0,
+      "flap_deg": 0.105,
+      "wingtip_z_mm": 0.77,
+      "flank_slot_clearance_mm": 3.985,
+      "transmission_angle_deg": 54.37,
+      "collision": false
+    },
+    {
+      "step": 1,
+      "crank_deg": 10.0,
+      "flap_deg": 3.13,
+      "wingtip_z_mm": 22.93,
+      "flank_slot_clearance_mm": 3.563,
+      "transmission_angle_deg": 54.08,
+      "collision": false
+    },
+    {
+      "step": 2,
+      "crank_deg": 20.0,
+      "flap_deg": 6.051,
+      "wingtip_z_mm": 44.27,
+      "flank_slot_clearance_mm": 3.157,
+      "transmission_angle_deg": 54.44,
+      "collision": false
+    },
+    {
+      "step": 3,
+      "crank_deg": 30.0,
+      "flap_deg": 8.781,
+      "wingtip_z_mm": 64.12,
+      "flank_slot_clearance_mm": 2.779,
+      "transmission_angle_deg": 55.44,
+      "collision": false
+    },
+    {
+      "step": 4,
+      "crank_deg": 40.0,
+      "flap_deg": 11.24,
+      "wingtip_z_mm": 81.86,
+      "flank_slot_clearance_mm": 2.441,
+      "transmission_angle_deg": 57.01,
+      "collision": false
+    },
+    {
+      "step": 5,
+      "crank_deg": 50.0,
+      "flap_deg": 13.355,
+      "wingtip_z_mm": 97.01,
+      "flank_slot_clearance_mm": 2.152,
+      "transmission_angle_deg": 59.09,
+      "collision": false
+    },
+    {
+      "step": 6,
+      "crank_deg": 60.0,
+      "flap_deg": 15.066,
+      "wingtip_z_mm": 109.17,
+      "flank_slot_clearance_mm": 1.92,
+      "transmission_angle_deg": 61.59,
+      "collision": false
+    },
+    {
+      "step": 7,
+      "crank_deg": 70.0,
+      "flap_deg": 16.325,
+      "wingtip_z_mm": 118.05,
+      "flank_slot_clearance_mm": 1.751,
+      "transmission_angle_deg": 64.4,
+      "collision": false
+    },
+    {
+      "step": 8,
+      "crank_deg": 80.0,
+      "flap_deg": 17.094,
+      "wingtip_z_mm": 123.45,
+      "flank_slot_clearance_mm": 1.648,
+      "transmission_angle_deg": 67.43,
+      "collision": false
+    },
+    {
+      "step": 9,
+      "crank_deg": 90.0,
+      "flap_deg": 17.353,
+      "wingtip_z_mm": 125.27,
+      "flank_slot_clearance_mm": 1.614,
+      "transmission_angle_deg": 70.58,
+      "collision": false
+    },
+    {
+      "step": 10,
+      "crank_deg": 100.0,
+      "flap_deg": 17.094,
+      "wingtip_z_mm": 123.45,
+      "flank_slot_clearance_mm": 1.648,
+      "transmission_angle_deg": 67.43,
+      "collision": false
+    },
+    {
+      "step": 11,
+      "crank_deg": 110.0,
+      "flap_deg": 16.325,
+      "wingtip_z_mm": 118.05,
+      "flank_slot_clearance_mm": 1.751,
+      "transmission_angle_deg": 64.4,
+      "collision": false
+    },
+    {
+      "step": 12,
+      "crank_deg": 120.0,
+      "flap_deg": 15.066,
+      "wingtip_z_mm": 109.17,
+      "flank_slot_clearance_mm": 1.92,
+      "transmission_angle_deg": 61.59,
+      "collision": false
+    },
+    {
+      "step": 13,
+      "crank_deg": 130.0,
+      "flap_deg": 13.355,
+      "wingtip_z_mm": 97.01,
+      "flank_slot_clearance_mm": 2.152,
+      "transmission_angle_deg": 59.09,
+      "collision": false
+    },
+    {
+      "step": 14,
+      "crank_deg": 140.0,
+      "flap_deg": 11.24,
+      "wingtip_z_mm": 81.86,
+      "flank_slot_clearance_mm": 2.441,
+      "transmission_angle_deg": 57.01,
+      "collision": false
+    },
+    {
+      "step": 15,
+      "crank_deg": 150.0,
+      "flap_deg": 8.781,
+      "wingtip_z_mm": 64.12,
+      "flank_slot_clearance_mm": 2.779,
+      "transmission_angle_deg": 55.44,
+      "collision": false
+    },
+    {
+      "step": 16,
+      "crank_deg": 160.0,
+      "flap_deg": 6.051,
+      "wingtip_z_mm": 44.27,
+      "flank_slot_clearance_mm": 3.157,
+      "transmission_angle_deg": 54.44,
+      "collision": false
+    },
+    {
+      "step": 17,
+      "crank_deg": 170.0,
+      "flap_deg": 3.13,
+      "wingtip_z_mm": 22.93,
+      "flank_slot_clearance_mm": 3.563,
+      "transmission_angle_deg": 54.08,
+      "collision": false
+    },
+    {
+      "step": 18,
+      "crank_deg": 180.0,
+      "flap_deg": 0.105,
+      "wingtip_z_mm": 0.77,
+      "flank_slot_clearance_mm": 3.985,
+      "transmission_angle_deg": 54.37,
+      "collision": false
+    },
+    {
+      "step": 19,
+      "crank_deg": 190.0,
+      "flap_deg": -2.933,
+      "wingtip_z_mm": -21.49,
+      "flank_slot_clearance_mm": 4.409,
+      "transmission_angle_deg": 55.3,
+      "collision": false
+    },
+    {
+      "step": 20,
+      "crank_deg": 200.0,
+      "flap_deg": -5.891,
+      "wingtip_z_mm": -43.1,
+      "flank_slot_clearance_mm": 4.821,
+      "transmission_angle_deg": 56.82,
+      "collision": false
+    },
+    {
+      "step": 21,
+      "crank_deg": 210.0,
+      "flap_deg": -8.676,
+      "wingtip_z_mm": -63.36,
+      "flank_slot_clearance_mm": 5.207,
+      "transmission_angle_deg": 58.85,
+      "collision": false
+    },
+    {
+      "step": 22,
+      "crank_deg": 220.0,
+      "flap_deg": -11.203,
+      "wingtip_z_mm": -81.6,
+      "flank_slot_clearance_mm": 5.554,
+      "transmission_angle_deg": 61.3,
+      "collision": false
+    },
+    {
+      "step": 23,
+      "crank_deg": 230.0,
+      "flap_deg": -13.391,
+      "wingtip_z_mm": -97.27,
+      "flank_slot_clearance_mm": 5.853,
+      "transmission_angle_deg": 64.09,
+      "collision": false
+    },
+    {
+      "step": 24,
+      "crank_deg": 240.0,
+      "flap_deg": -15.171,
+      "wingtip_z_mm": -109.92,
+      "flank_slot_clearance_mm": 5.906,
+      "transmission_angle_deg": 67.1,
+      "collision": false
+    },
+    {
+      "step": 25,
+      "crank_deg": 250.0,
+      "flap_deg": -16.485,
+      "wingtip_z_mm": -119.18,
+      "flank_slot_clearance_mm": 5.73,
+      "transmission_angle_deg": 70.24,
+      "collision": false
+    },
+    {
+      "step": 26,
+      "crank_deg": 260.0,
+      "flap_deg": -17.291,
+      "wingtip_z_mm": -124.83,
+      "flank_slot_clearance_mm": 5.622,
+      "transmission_angle_deg": 73.42,
+      "collision": false
+    },
+    {
+      "step": 27,
+      "crank_deg": 270.0,
+      "flap_deg": -17.562,
+      "wingtip_z_mm": -126.73,
+      "flank_slot_clearance_mm": 5.586,
+      "transmission_angle_deg": 76.56,
+      "collision": false
+    },
+    {
+      "step": 28,
+      "crank_deg": 280.0,
+      "flap_deg": -17.291,
+      "wingtip_z_mm": -124.83,
+      "flank_slot_clearance_mm": 5.622,
+      "transmission_angle_deg": 73.42,
+      "collision": false
+    },
+    {
+      "step": 29,
+      "crank_deg": 290.0,
+      "flap_deg": -16.485,
+      "wingtip_z_mm": -119.18,
+      "flank_slot_clearance_mm": 5.73,
+      "transmission_angle_deg": 70.24,
+      "collision": false
+    },
+    {
+      "step": 30,
+      "crank_deg": 300.0,
+      "flap_deg": -15.171,
+      "wingtip_z_mm": -109.92,
+      "flank_slot_clearance_mm": 5.906,
+      "transmission_angle_deg": 67.1,
+      "collision": false
+    },
+    {
+      "step": 31,
+      "crank_deg": 310.0,
+      "flap_deg": -13.391,
+      "wingtip_z_mm": -97.27,
+      "flank_slot_clearance_mm": 5.853,
+      "transmission_angle_deg": 64.09,
+      "collision": false
+    },
+    {
+      "step": 32,
+      "crank_deg": 320.0,
+      "flap_deg": -11.203,
+      "wingtip_z_mm": -81.6,
+      "flank_slot_clearance_mm": 5.554,
+      "transmission_angle_deg": 61.3,
+      "collision": false
+    },
+    {
+      "step": 33,
+      "crank_deg": 330.0,
+      "flap_deg": -8.676,
+      "wingtip_z_mm": -63.36,
+      "flank_slot_clearance_mm": 5.207,
+      "transmission_angle_deg": 58.85,
+      "collision": false
+    },
+    {
+      "step": 34,
+      "crank_deg": 340.0,
+      "flap_deg": -5.891,
+      "wingtip_z_mm": -43.1,
+      "flank_slot_clearance_mm": 4.821,
+      "transmission_angle_deg": 56.82,
+      "collision": false
+    },
+    {
+      "step": 35,
+      "crank_deg": 350.0,
+      "flap_deg": -2.933,
+      "wingtip_z_mm": -21.49,
+      "flank_slot_clearance_mm": 4.409,
+      "transmission_angle_deg": 55.3,
+      "collision": false
+    },
+    {
+      "step": 36,
+      "crank_deg": 360.0,
+      "flap_deg": 0.105,
+      "wingtip_z_mm": 0.77,
+      "flank_slot_clearance_mm": 3.985,
+      "transmission_angle_deg": 54.37,
+      "collision": false
+    }
+  ]
+}

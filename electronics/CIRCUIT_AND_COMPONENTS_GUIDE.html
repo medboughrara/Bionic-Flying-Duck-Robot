@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bionic Flying Duck - Circuit & Avionics Reference</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; line-height: 1.6; }
+  h1 { color: #38bdf8; border-bottom: 2px solid #38bdf8; padding-bottom: 8px; }
+  h2 { color: #f59e0b; margin-top: 32px; }
+  .img-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; margin: 20px 0; }
+  .img-card img { width: 100%; border-radius: 8px; }
+  .caption { color: #94a3b8; font-size: 0.9em; margin-top: 8px; text-align: center; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; background: #1e293b; border-radius: 8px; overflow: hidden; }
+  th, td { padding: 12px; text-align: left; border-bottom: 1px solid #334155; }
+  th { background: #334155; color: #38bdf8; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-weight: bold; font-size: 0.8em; }
+  .badge-red { background: #ef4444; color: #fff; }
+  .badge-blue { background: #3b82f6; color: #fff; }
+  .badge-green { background: #10b981; color: #fff; }
+  .badge-yellow { background: #f59e0b; color: #000; }
+</style>
+</head>
+<body>
+<h1>Bionic Flying Duck Robot — Circuit & Avionics Documentation</h1>
+<p><b>Authors:</b> Mouhamed Boughrara &amp; Adem Armani</p>
+<p>Universal documentation viewable in any web browser without needing KiCad, Altium, or specialized electronics software.</p>
+
+<h2>1. Physical Wiring & Connection Map</h2>
+<div class="img-card">
+  <img src="../docs/images/wiring_harness_diagram.png" alt="Visual Wiring Diagram">
+  <div class="caption">Direct visual wiring map showing battery leads, ESC, ESP32 flight controller, tail servos, and sensors.</div>
+</div>
+
+<h2>2. Full Electrical Circuit Schematic</h2>
+<div class="img-card">
+  <img src="../docs/images/circuit_schematic.png" alt="Circuit Schematic">
+  <div class="caption">Master electrical schematic with pin names, reference designators, resistor and capacitor ratings.</div>
+</div>
+
+<h2>3. System Architecture Block Diagram</h2>
+<div class="img-card">
+  <img src="../docs/images/circuit_block_diagram.png" alt="System Architecture Diagram">
+  <div class="caption">High-level power distribution domains (11.1V, 5.0V, 3.3V) and closed-loop control flow.</div>
+</div>
+
+<h2>4. ESP32 Pinout Cheat Sheet</h2>
+<table>
+  <tr><th>GPIO</th><th>Function</th><th>Connected Device</th><th>Signal Type</th><th>Voltage</th></tr>
+  <tr><td><b>GPIO16</b></td><td>ESC Throttle PWM</td><td>30A Brushless ESC</td><td><span class="badge badge-green">PWM 50Hz</span></td><td>3.3V Logic</td></tr>
+  <tr><td><b>GPIO17</b></td><td>Elevator Pitch PWM</td><td>TowerPro MG90S Micro Servo</td><td><span class="badge badge-green">PWM 50Hz</span></td><td>3.3V / 5V</td></tr>
+  <tr><td><b>GPIO18</b></td><td>Rudder Yaw PWM</td><td>TowerPro MG90S Micro Servo</td><td><span class="badge badge-green">PWM 50Hz</span></td><td>3.3V / 5V</td></tr>
+  <tr><td><b>GPIO19</b></td><td>Crankshaft Hall Sync</td><td>Allegro A3144 Hall Switch</td><td><span class="badge badge-yellow">Interrupt</span></td><td>3.3V Pullup</td></tr>
+  <tr><td><b>GPIO21</b></td><td>I2C Data (SDA)</td><td>InvenSense MPU-6050 6-DOF IMU</td><td><span class="badge badge-yellow">I2C Fast</span></td><td>3.3V</td></tr>
+  <tr><td><b>GPIO22</b></td><td>I2C Clock (SCL)</td><td>InvenSense MPU-6050 6-DOF IMU</td><td><span class="badge badge-yellow">I2C Fast</span></td><td>3.3V</td></tr>
+  <tr><td><b>GPIO34</b></td><td>Battery Voltage Sense</td><td>30kΩ / 10kΩ Resistive Divider</td><td><span class="badge badge-blue">ADC1 CH6</span></td><td>0 - 3.15V</td></tr>
+  <tr><td><b>GPIO2</b></td><td>Arm Indicator LED</td><td>Blue 3mm LED (Cockpit)</td><td><span class="badge badge-blue">Digital Out</span></td><td>3.3V</td></tr>
+  <tr><td><b>GPIO4</b></td><td>Flap Active LED</td><td>Green 3mm LED (Cockpit)</td><td><span class="badge badge-green">Digital Out</span></td><td>3.3V</td></tr>
+  <tr><td><b>GPIO5</b></td><td>Low Bat Warning</td><td>Red 3mm LED + Buzzer</td><td><span class="badge badge-red">Digital Out</span></td><td>3.3V</td></tr>
+</table>
+
+<h2>5. Electrical Bill of Materials (Summary)</h2>
+<ul>
+  <li><b>Battery:</b> 3S 11.1V LiPo 1500–2200 mAh (35C, XT60)</li>
+  <li><b>Motor:</b> A2212 1000KV Outrunner Brushless Motor</li>
+  <li><b>ESC:</b> 30A BLHeli ESC with integrated 5.0V / 3A BEC</li>
+  <li><b>Flight Controller:</b> ESP32-WROOM-32 (NodeMCU-32S)</li>
+  <li><b>Servos:</b> 2× TowerPro MG90S Metal Gear Micro Servos</li>
+  <li><b>IMU:</b> InvenSense MPU-6050 6-Axis Gyro/Accelerometer Breakout</li>
+  <li><b>Crank Sensor:</b> A3144 Hall Effect Sensor + 3×1.5mm Neodymium Magnet</li>
+  <li><b>Resistors:</b> R1=30kΩ (1%), R2=10kΩ (1%), R3-R5=330Ω, R6-R7,R10=10kΩ, R8-R9=4.7kΩ</li>
+  <li><b>Capacitors:</b> C1=100nF, C2-C3=10µF, C4=1000µF/25V, C5=1µF</li>
+</ul>
+</body>
+</html>
